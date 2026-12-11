@@ -41,6 +41,8 @@
   .dot{display:inline-block;width:9px;height:9px;background:#e53935;border-radius:50%;margin-right:6px;animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.2}}
   .trust{font-size:13px;color:#777;margin-top:18px}
+  .assigning{background:#f2faf5;border:2px solid #cfe9d8;border-radius:10px;padding:18px;margin-bottom:14px;font-size:17px;font-weight:bold;color:#0d2c54}
+  .assigning .spin{width:34px;height:34px;border-width:4px;margin-bottom:10px}
   .foot{font-size:11px;color:#888;text-align:center;margin-top:24px;padding:0 8px}
 </style>
 </head>
@@ -84,8 +86,13 @@
       <p class="amount">Calificas para recibir <br><b>hasta $25,000</b></p>
       <p class="cta-text">Haz una breve llamada para confirmar tu elegibilidad. <b>Toca el botón de abajo para llamar.</b></p>
       <div class="timer">Tu lugar está reservado por:<b id="countdown">03:00</b></div>
-      <!-- Ringba: reemplaza el número o deja que el script de DNI lo cambie -->
-      <a href="tel:+18000000000" class="btn call ringba-number">📞 LLAMAR AHORA<small>(800) 000-0000</small></a>
+      <!-- Mientras corre el delay de Ringba -->
+      <div class="assigning" id="assigning">
+        <div class="spin"></div>
+        Asignando un especialista disponible...
+      </div>
+      <!-- Número de Ringba (el pool lo reemplaza por DNI). Se muestra después del delay -->
+      <a href="tel:+18777600183" id="call-btn" class="btn call" style="display:none">📞 LLAMAR AHORA<small>(877) 760-0183</small></a>
       <p class="live"><span class="dot"></span>Agentes disponibles ahora mismo</p>
       <p class="trust">🔒 Llamada rápida y confidencial</p>
     </div>
@@ -105,7 +112,7 @@
       const l=document.getElementById('loader'), t=document.getElementById('loadtxt');
       l.style.display='block';
       setTimeout(()=>t.textContent='Verificando beneficios en tu estado...',900);
-      setTimeout(()=>{l.style.display='none';show(3);startTimer();loadRingba();},2000);
+      setTimeout(()=>{l.style.display='none';show(3);startTimer();loadRingba();revealCallButton();},2000);
     } else show(n);
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -119,11 +126,29 @@
     },1000);
   }
 
-  // Carga el script de Ringba solo cuando el usuario llega al CTA
+  // ===== RINGBA =====
+  // Segundos que tarda en aparecer el botón de llamada después de llegar al CTA
+  const RINGBA_DELAY_MS = 4000;
+
+  // Se inyecta UNA sola vez, cuando se muestra el CTA final
+  let ringbaLoaded = false;
   function loadRingba(){
-    /* const r=document.createElement('script');
-       r.src='//b-js.ringba.com/CAxxxxxxxxxxxxxxxx'; r.async=true;
-       document.body.appendChild(r); */
+    if (ringbaLoaded) return;
+    ringbaLoaded = true;
+    const r = document.createElement('script');
+    r.src = '//b-js.ringba.com/CAc55ef76f78e6495c85f1660584a317d0'; // mismo pool que la lander de FE actual
+    r.async = true;
+    r.onload  = ()=>console.log('[Ringba] pool script loaded OK');
+    r.onerror = ()=>console.error('[Ringba] pool script FAILED to load');
+    document.head.appendChild(r);
+  }
+
+  // Muestra el botón después del delay (le da tiempo a Ringba a cambiar el número)
+  function revealCallButton(){
+    setTimeout(()=>{
+      document.getElementById('assigning').style.display='none';
+      document.getElementById('call-btn').style.display='block';
+    }, RINGBA_DELAY_MS);
   }
 </script>
 </body>
