@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beneficio de Gastos Finales</title>
-<!-- GTM: pega aquí tu snippet de Google Tag Manager -->
+<!-- ===== LANDER TRACKER: pega aquí el script que te da el dashboard ===== -->
+<script src="https://TU-PROYECTO.pages.dev/t.js" data-lander="PEGA-AQUI-EL-ID"></script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#1a1a1a;line-height:1.4}
@@ -54,23 +55,23 @@
   <div class="card">
 
     <!-- PÁGINA 1 -->
-    <div class="step active" id="s1">
+    <div class="step active" id="s1" data-qt-step="Pregunta 1">
       <h1>Personas en tu estado ya pueden calificar para recibir <span class="hl">hasta $25,000</span> en beneficio de gastos finales</h1>
       <p class="sub">Responde unas preguntas abajo para averiguar si calificas, toma solo unos minutos.</p>
       <div class="progress"><div class="bar" style="width:33%"></div></div>
       <p class="step-label">Pregunta 1 de 2</p>
       <p class="q">¿Tienes más de 25 años?</p>
-      <button class="btn yes" onclick="next(2)">SÍ</button>
-      <button class="btn no" onclick="next(2)">NO</button>
+      <button class="btn yes" data-qt-label="Sí" onclick="next(2)">SÍ</button>
+      <button class="btn no" data-qt-label="No" onclick="next(2)">NO</button>
     </div>
 
     <!-- PÁGINA 2 -->
-    <div class="step" id="s2">
+    <div class="step" id="s2" data-qt-step="Pregunta 2">
       <div class="progress"><div class="bar" style="width:66%"></div></div>
       <p class="step-label">Pregunta 2 de 2 — ¡Ya casi terminas!</p>
       <p class="q">¿Vives en USA?</p>
-      <button class="btn yes" onclick="next(3)">SÍ</button>
-      <button class="btn no" onclick="next(3)">NO</button>
+      <button class="btn yes" data-qt-label="Sí" onclick="next(3)">SÍ</button>
+      <button class="btn no" data-qt-label="No" onclick="next(3)">NO</button>
     </div>
 
     <!-- CARGANDO -->
@@ -80,7 +81,7 @@
     </div>
 
     <!-- PÁGINA 3 (CTA) -->
-    <div class="step" id="s3">
+    <div class="step" id="s3" data-qt-step="Pantalla de llamada">
       <div class="progress"><div class="bar" style="width:100%"></div></div>
       <p class="congrats">🎉 ¡FELICIDADES!</p>
       <p class="amount">Calificas para recibir <br><b>hasta $25,000</b></p>
