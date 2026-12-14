@@ -196,7 +196,7 @@
     <div class="stage-card">
 
       <!-- STEP 1: hero + question -->
-      <section class="panel active" id="panel-1">
+      <section class="panel active" id="panel-1" data-qt-step="Pregunta 1 - Edad 50+">
         <div class="hero-badge">🛡️ Programa vigente 2026 · Atención en español</div>
         <h1>OBTÉN TU PROGRAMA DE PROTECCIÓN FAMILIAR QUE PAGA <span class="hl">HASTA $25,000</span></h1>
         <p class="subhead">Responde 2 preguntas rápidas y descubre tu resultado en menos de 60 segundos.</p>
@@ -204,23 +204,23 @@
         <div class="q-label">Pregunta 1 de 2</div>
         <h2 class="question">¿Tienes 50 años o más?</h2>
         <div class="tap-grid">
-          <button class="tap-btn" data-next="2"><span class="badge-ic">✓</span> Sí, tengo 50 o más</button>
-          <button class="tap-btn" data-next="2"><span class="badge-ic">✕</span> No</button>
+          <button class="tap-btn" data-next="2" data-qt-label="Sí"><span class="badge-ic">✓</span> Sí, tengo 50 o más</button>
+          <button class="tap-btn" data-next="2" data-qt-label="No"><span class="badge-ic">✕</span> No</button>
         </div>
       </section>
 
       <!-- STEP 2 -->
-      <section class="panel" id="panel-2">
+      <section class="panel" id="panel-2" data-qt-step="Pregunta 2 - Reside en EE.UU.">
         <div class="q-label">Pregunta 2 de 2</div>
         <h2 class="question">¿Resides actualmente en Estados Unidos?</h2>
         <div class="tap-grid">
-          <button class="tap-btn" data-next="loading"><span class="badge-ic">✓</span> Sí, vivo en EE.UU.</button>
-          <button class="tap-btn" data-next="loading"><span class="badge-ic">✕</span> No</button>
+          <button class="tap-btn" data-next="loading" data-qt-label="Sí"><span class="badge-ic">✓</span> Sí, vivo en EE.UU.</button>
+          <button class="tap-btn" data-next="loading" data-qt-label="No"><span class="badge-ic">✕</span> No</button>
         </div>
       </section>
 
       <!-- LOADING -->
-      <section class="panel loading-panel" id="panel-loading">
+      <section class="panel loading-panel" id="panel-loading" data-qt-step="Cargando">
         <h2 class="loading-title">Calculando tu resultado...</h2>
         <p class="loading-sub">Esto toma solo unos segundos</p>
         <div class="ring-wrap">
@@ -247,7 +247,7 @@
       </section>
 
       <!-- RESULT -->
-      <section class="panel result-panel" id="panel-3">
+      <section class="panel result-panel" id="panel-3" data-qt-step="Resultado - Llamar">
         <div class="result-badge">🎉 ¡Buenas noticias!</div>
 
         <div class="amount-wrap">
@@ -264,7 +264,7 @@
 
         <div class="countdown-box">⏰ Tu turno se reserva por <span class="countdown-num" id="countdown">10:00</span></div>
 
-        <a class="call-btn" id="call-btn" href="tel:+18777600183">
+        <a class="call-btn" id="call-btn" href="tel:+18777600183" data-qt-label="Llamar ahora">
           📞 LLAMAR AHORA (877) 760-0183
         </a>
 
@@ -395,5 +395,8 @@
     }, 1000);
   }
 </script>
+
+<!-- Quiz Step Tracker (no async/defer: necesita document.currentScript) -->
+<script src="https://quizsteptracker.pages.dev/t.js" data-lander="gastos-finales"></script>
 </body>
 </html>
