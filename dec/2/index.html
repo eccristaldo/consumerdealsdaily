@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Gastos Finales</title>
+<script src="https://quizsteptracker.pages.dev/t.js" data-lander="PEGA-AQUI-EL-ID"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f4f6;color:#111;line-height:1.35}
+.topbar{position:sticky;top:0;z-index:10;background:#d90429;color:#fff;text-align:center;padding:9px 10px;font-weight:800;font-size:15px;letter-spacing:.2px}
+.topbar b{background:#fff;color:#d90429;padding:1px 7px;border-radius:4px;margin:0 3px}
+.timer{background:#111;color:#ffd60a;text-align:center;padding:7px;font-weight:700;font-size:14px}
+.timer span{font-variant-numeric:tabular-nums;font-size:16px}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:22px 18px;text-align:center}
+.tag{display:inline-block;background:#ffe5e8;color:#d90429;font-weight:900;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:12px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.45}}
+h1{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:12px}
+.hl{background:#ffd60a;padding:0 4px;border-radius:3px;white-space:nowrap}
+.sub{font-size:15px;color:#444;margin-bottom:18px}
+.progress{display:flex;gap:6px;margin:0 0 16px}
+.progress i{flex:1;height:6px;border-radius:3px;background:#e5e7eb}
+.progress i.on{background:#16a34a}
+.q{font-size:21px;font-weight:800;margin-bottom:16px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:18px 12px;margin:0 0 12px;font-size:20px;font-weight:800;cursor:pointer;color:#fff;background:#1d4ed8;box-shadow:0 4px 0 #1e3a8a;text-decoration:none;transition:transform .05s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e3a8a}
+.btn.alt{background:#0f766e;box-shadow:0 4px 0 #134e4a}
+.trust{font-size:13px;color:#666;margin-top:6px}
+.step{display:none}.step.active{display:block}
+.loading{display:none;padding:30px 10px;text-align:center}
+.loading.active{display:block}
+.spinner{width:52px;height:52px;border:6px solid #e5e7eb;border-top-color:#16a34a;border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:10px;background:#e5e7eb;border-radius:5px;overflow:hidden;margin-top:14px}
+.bar div{height:100%;width:0;background:#16a34a;transition:width 2s linear}
+.ok{font-size:46px;margin-bottom:6px}
+.win h2{font-size:24px;font-weight:900;color:#15803d;margin-bottom:10px;line-height:1.2}
+.win p{font-size:16px;margin-bottom:12px}
+.reserve{background:#fff7d6;border:2px dashed #f59e0b;border-radius:10px;padding:10px;font-weight:700;font-size:15px;margin:14px 0}
+.reserve span{color:#d90429;font-variant-numeric:tabular-nums}
+.assign{background:#eef2ff;border-radius:10px;padding:16px;font-weight:700;color:#1e3a8a;margin:10px 0}
+.assign .dots::after{content:"";animation:dots 1.2s infinite}
+@keyframes dots{0%{content:""}33%{content:"."}66%{content:".."}100%{content:"..."}}
+.btn.call{background:#16a34a;box-shadow:0 4px 0 #14532d;font-size:24px;padding:20px 12px;animation:pulse 1.3s infinite;display:none}
+.btn.call.show{display:block}
+@keyframes pulse{0%{box-shadow:0 4px 0 #14532d,0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 4px 0 #14532d,0 0 0 16px rgba(22,163,74,0)}100%{box-shadow:0 4px 0 #14532d,0 0 0 0 rgba(22,163,74,0)}}
+.foot{font-size:11px;color:#888;text-align:center;margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="topbar">⏳ CUPOS LIMITADOS HOY · Quedan <b id="seats">7</b> lugares en tu estado</div>
+<div class="timer">Esta oferta expira en <span id="t1">04:59</span></div>
+
+<div class="wrap">
+ <div class="card">
+
+  <!-- PASO 1 -->
+  <div class="step active" data-qt-step="Pregunta 1">
+   <div class="tag">🚨 ATENCIÓN</div>
+   <h1>Un funeral hoy cuesta más de $9,000. Revisa en 30 segundos si calificas para un beneficio de <span class="hl">hasta $25,000</span> y que tu familia no cargue con ese gasto</h1>
+   <div class="progress"><i class="on"></i><i></i></div>
+   <p class="q">¿Cuántos años tienes?</p>
+   <button class="btn" data-qt-label="50-64" onclick="go(2)">50 – 64</button>
+   <button class="btn" data-qt-label="65-75" onclick="go(2)">65 – 75</button>
+   <button class="btn" data-qt-label="76-85" onclick="go(2)">76 – 85</button>
+   <p class="trust">🔒 Toma 30 segundos · Sin compromiso</p>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step" data-qt-step="Pregunta 2">
+   <div class="progress"><i class="on"></i><i class="on"></i></div>
+   <p class="q">¿Ya tienes algo que cubra tus gastos finales?</p>
+   <button class="btn alt" data-qt-label="Sí" onclick="verify()">SÍ</button>
+   <button class="btn alt" data-qt-label="No" onclick="verify()">NO, TODAVÍA NO</button>
+   <p class="trust">Última pregunta ✅</p>
+  </div>
+
+  <!-- TRANSICIÓN (no es paso) -->
+  <div class="loading" id="loading">
+   <div class="spinner"></div>
+   <p class="q" style="margin:0">Verificando tu elegibilidad…</p>
+   <div class="bar"><div id="barfill"></div></div>
+  </div>
+
+  <!-- PANTALLA DE LLAMADA -->
+  <div class="step win" data-qt-step="Pantalla de llamada" id="callstep">
+   <div class="ok">✅</div>
+   <h2>¡Buenas noticias! Puedes calificar para un beneficio de hasta $25,000</h2>
+   <p><b>No dejes que tu familia pague tu despedida.</b> Un especialista licenciado te confirma en minutos cuánto te corresponde.</p>
+   <div class="reserve">⚠️ Tu lugar está reservado por <span id="t2">02:59</span><br><small>Si cierras esta página, lo puedes perder.</small></div>
+   <a href="tel:+18777600183" id="call-btn" class="btn call show">📞 LLAMAR AHORA<br><small style="font-size:18px">(877) 760-0183</small></a>
+   <p class="trust">Sin examen médico (si calificas) · Atención en español · Sin compromiso</p>
+  </div>
+
+ </div>
+ <p class="foot">Este sitio no está afiliado a ninguna agencia gubernamental. Los beneficios, montos y la elegibilidad dependen de la edad, el estado de residencia y otros factores, y no están garantizados. Al llamar hablarás con un agente licenciado.</p>
+</div>
+
+<script>
+// ===== CONFIG =====
+var RINGBA_SCRIPT_URL = '//b-js.ringba.com/CAc55ef76f78e6495c85f1660584a317d0'; // pool de FE
+var LOADING_MS = 4400; // mismo tiempo de carga que la lander de FE actual
+// ==================
+
+var steps = document.querySelectorAll('.step');
+function show(el){
+  steps.forEach(function(s){s.classList.remove('active')});
+  document.getElementById('loading').classList.remove('active');
+  el.classList.add('active');
+  window.scrollTo({top:0});
+}
+function go(n){
+  show(steps[n-1]);
+  var s=document.getElementById('seats'); if(+s.textContent>3) s.textContent=+s.textContent-1;
+}
+function verify(){
+  steps.forEach(function(s){s.classList.remove('active')});
+  document.getElementById('loading').classList.add('active');
+  window.scrollTo({top:0});
+  setTimeout(function(){var b=document.getElementById('barfill');b.style.transition='width '+(LOADING_MS/1000)+'s linear';b.style.width='100%'},50);
+  setTimeout(callScreen, LOADING_MS);
+}
+var ringbaLoaded=false;
+function callScreen(){
+  show(document.getElementById('callstep'));
+  document.getElementById('seats').textContent='2';
+  if(!ringbaLoaded && RINGBA_SCRIPT_URL){
+    ringbaLoaded=true;
+    var sc=document.createElement('script'); sc.src=RINGBA_SCRIPT_URL; sc.async=true;
+    sc.onload=function(){console.log('[Ringba] pool script loaded OK')};
+    sc.onerror=function(){console.error('[Ringba] pool script FAILED to load')};
+    document.head.appendChild(sc);
+  }
+  countdown('t2', 179);
+}
+function countdown(id, secs){
+  var el=document.getElementById(id);
+  var t=setInterval(function(){
+    secs--; if(secs<0){secs=0;clearInterval(t)}
+    el.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+  },1000);
+}
+countdown('t1', 299);
+</script>
+</body>
+</html>
